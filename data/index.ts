@@ -7,3 +7,4 @@ export * from "./events";
 export * from "./gallery";
 export * from "./milestones";
 export * from "./faqs";
+export * from "./programs";

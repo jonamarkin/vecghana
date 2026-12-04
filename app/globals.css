@@ -1845,6 +1845,142 @@ textarea.form-input {
    ========================================================================== */
 
 /* Large / Ultrawide Displays (>= 1440px) */
+/* ==========================================================================
+   Concert Program Pages (/programs/[slug])
+   ========================================================================== */
+.program-hero {
+    background: linear-gradient(90deg, #0E0E10 0%, #5A4310 55%, #C08A17 100%);
+    color: white;
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.program-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    max-width: 960px;
+}
+
+.program-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 819 / 1024;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.program-poster img {
+    object-fit: cover;
+}
+
+.program-hero h1 {
+    color: white;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    line-height: 1.1;
+}
+
+.program-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0.35rem 0 1.25rem;
+}
+
+.program-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.program-meta li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.program-body {
+    max-width: 760px;
+    padding-top: clamp(2rem, 5vw, 3rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.program-body h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+.program-welcome p,
+.program-closing p {
+    color: var(--color-text-body);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+}
+
+.program-welcome .program-signoff,
+.program-closing .program-signoff {
+    color: var(--color-text-main);
+    font-weight: 700;
+}
+
+.program-section {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid var(--color-border);
+}
+
+.program-section-subtitle {
+    color: var(--color-text-muted);
+    margin: -0.6rem 0 1.25rem;
+}
+
+.program-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.program-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    color: var(--color-text-main);
+    line-height: 1.5;
+}
+
+.program-step {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: var(--radius-full);
+    background: #C08A17;
+    color: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+    .program-hero-inner {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .program-poster {
+        max-width: 260px;
+    }
+}
+
 @media (min-width: 1440px) {
     :root {
         --container-width: 1320px;
