@@ -49,8 +49,8 @@ export const siteConfig: SiteConfig = {
   establishedYear: "2013",
   location: "Dansoman, Accra, Ghana",
   contact: {
-    phone: "+233200079728",
-    phoneDisplay: "+233 20 007 9728",
+    phone: "+233274307220",
+    phoneDisplay: "+233 27 430 7220",
     email: "vocalessencechorale@gmail.com",
     bookingEmail: "vocalessencechorale@gmail.com",
     address: "Dansoman, Accra, Greater Accra Region, Ghana",

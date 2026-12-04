@@ -41,7 +41,7 @@ export default function JsonLd() {
     ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+233200079728",
+      "telephone": "+233274307220",
       "contactType": "Secretariat & Bookings",
       "email": "vocalessencechorale@gmail.com",
       "areaServed": ["GH", "Worldwide"],

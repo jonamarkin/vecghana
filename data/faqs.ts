@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How can I audition to join VocalEssence Chorale Ghana?",
     answer:
-      "We hold seasonal auditions for passionate, committed soprano, alto, tenor, and bass vocalists, as well as orchestral and brass instrumentalists. Fill out the booking form or message our secretariat on WhatsApp at +233 20 007 9728.",
+      "We hold seasonal auditions for passionate, committed soprano, alto, tenor, and bass vocalists, as well as orchestral and brass instrumentalists. Fill out the booking form or message our secretariat on WhatsApp at +233 27 430 7220.",
   },
   {
     question: "How are booking confirmations and payments handled?",
