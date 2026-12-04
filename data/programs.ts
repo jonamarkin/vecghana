@@ -52,12 +52,6 @@ export const concertPrograms: ConcertProgram[] = [
           "MC introduces Santa",
           "Santa Session 1 – Kids (the choir will be gifting all kids in the auditorium)",
           "Fundraising by Anthony Abaka-Amuah Esq",
-        ],
-      },
-      {
-        title: "Sankofa Experience",
-        subtitle: "Distant Members, Alumni & Diaspora",
-        items: [
           "Offertory/Highlife",
           "Santa Session 2 – Main giftings",
           "Vote of thanks – Director Events, Maame Serwaa",
