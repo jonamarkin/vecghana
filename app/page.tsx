@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Play, Calendar, Clock, MapPin, Ticket } from "lucide-react";
+import { ArrowRight, Play, Calendar, Clock, MapPin, Ticket, BookOpen } from "lucide-react";
 import { homeContent } from "@/data/homeContent";
 import { concertDonation } from "@/data/events";
 
@@ -166,6 +166,11 @@ export default function HomePage() {
                   >
                     {upcomingConcert.secondaryCta.label}
                   </a>
+                  {upcomingConcert.programUrl && (
+                    <Link href={upcomingConcert.programUrl} className="btn btn-outline-dark">
+                      <BookOpen size={15} /> View Program
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

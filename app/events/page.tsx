@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, ArrowRight, Calendar, Clock, MapPin, Ticket } from "lucide-react";
+import { ChevronRight, ArrowRight, Calendar, Clock, MapPin, Ticket, BookOpen } from "lucide-react";
 import { events, upcomingConcert, concertDonation } from "@/data/events";
 
 export const metadata: Metadata = {
@@ -126,6 +126,11 @@ export default function EventsPage() {
                         className="btn btn-outline-dark"
                       >
                         {upcomingConcert.links.secondaryText}
+                      </Link>
+                    )}
+                    {upcomingConcert.programUrl && (
+                      <Link href={upcomingConcert.programUrl} className="btn btn-outline-dark">
+                        <BookOpen size={15} /> View Program
                       </Link>
                     )}
                   </div>

@@ -74,6 +74,7 @@ export interface HomeContent {
     bannerImage: { src: string; alt: string };
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
+    programUrl?: string;
   };
   internationalTour: {
     badge: string;
@@ -206,6 +207,7 @@ export const homeContent: HomeContent = {
       label: "Get Directions",
       href: "https://www.google.com/maps/search/?api=1&query=Victory+Bible+Church+International+Awoshie+Baah+Yard+Accra",
     },
+    programUrl: "/programs/christmas-in-africa-2026",
   },
 
   internationalTour: {

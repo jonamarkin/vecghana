@@ -43,6 +43,7 @@ export interface EventItem {
     secondaryText?: string;
     secondaryUrl?: string;
   };
+  programUrl?: string;
 }
 
 export const upcomingConcert: EventItem = {
@@ -62,6 +63,7 @@ export const upcomingConcert: EventItem = {
   image: "/images/feliz-navidad-xiii-landscape.jpg",
   portraitImage: "/images/feliz-navidad-xiii-portrait.jpg",
   isUpcoming: true,
+  programUrl: "/programs/christmas-in-africa-2026",
   links: {
     primaryText: "Get Directions",
     primaryUrl:
