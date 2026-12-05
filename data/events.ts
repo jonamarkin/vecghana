@@ -44,6 +44,19 @@ export interface EventItem {
     secondaryUrl?: string;
   };
   programUrl?: string;
+  /** ISO date-time after which the concert is shown as past. */
+  endsAt?: string;
+  /** Wording shown once the concert has ended. */
+  past?: {
+    badge: string;
+    description: string;
+    extraDescription?: string;
+  };
+}
+
+/** True once the given ISO end time has passed. */
+export function hasEnded(endsAt?: string, now: Date = new Date()): boolean {
+  return !!endsAt && now.getTime() > Date.parse(endsAt);
 }
 
 export const upcomingConcert: EventItem = {
@@ -64,6 +77,15 @@ export const upcomingConcert: EventItem = {
   portraitImage: "/images/feliz-navidad-xiii-portrait.jpg",
   isUpcoming: true,
   programUrl: "/programs/christmas-in-africa-2026",
+  // Ghana is on GMT (UTC+0).
+  endsAt: "2026-12-04T23:59:59+00:00",
+  past: {
+    badge: "Recent Concert • Feliz Navidad XIII",
+    description:
+      "Christmas in Africa (Feliz Navidad XIII), our annual pre-Christmas concert, filled Victory Bible Church Int., Awoshie Baah Yard with rich African choral music, classic Christmas carols, and joyful celebration.",
+    extraDescription:
+      "Thank you to everyone who joined us this Farmers' Day to celebrate Christ, Culture, and Music, and to all who supported our Christmas outreach.",
+  },
   links: {
     primaryText: "Get Directions",
     primaryUrl:

@@ -2,7 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Play, Calendar, Clock, MapPin, Ticket, BookOpen } from "lucide-react";
 import { homeContent } from "@/data/homeContent";
-import { concertDonation } from "@/data/events";
+import { concertDonation, hasEnded } from "@/data/events";
+
+// Re-render hourly so the concert section switches to "past" without a redeploy.
+export const revalidate = 3600;
 
 export default function HomePage() {
   const {
@@ -15,6 +18,15 @@ export default function HomePage() {
     programs,
     impactBanner,
   } = homeContent;
+  const concertEnded = hasEnded(upcomingConcert.endsAt);
+  const concertText =
+    concertEnded && upcomingConcert.past
+      ? upcomingConcert.past
+      : {
+          badge: upcomingConcert.badge,
+          description: upcomingConcert.description,
+          extraNote: upcomingConcert.extraNote,
+        };
 
   return (
     <>
@@ -87,7 +99,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Upcoming Concert Section */}
+      {/* 2. Upcoming / Recent Concert Section */}
       <section className="upcoming-concert-section">
         <div className="container">
           <div className="upcoming-concert-card">
@@ -103,16 +115,16 @@ export default function HomePage() {
               </div>
 
               <div className="upcoming-concert-body">
-                <div className="badge-pill">{upcomingConcert.badge}</div>
+                <div className="badge-pill">{concertText.badge}</div>
                 <h2>{upcomingConcert.title}</h2>
                 <p className="upcoming-concert-lead">
                   {upcomingConcert.subtitle}
                 </p>
                 <p className="upcoming-concert-desc">
-                  {upcomingConcert.description}
+                  {concertText.description}
                 </p>
                 <p className="upcoming-concert-desc">
-                  {upcomingConcert.extraNote}
+                  {concertText.extraNote}
                 </p>
 
                 <div className="upcoming-details-list">
@@ -158,14 +170,16 @@ export default function HomePage() {
                   <Link href={upcomingConcert.primaryCta.href} className="btn btn-primary">
                     {upcomingConcert.primaryCta.label} <ArrowRight size={15} />
                   </Link>
-                  <a
-                    href={upcomingConcert.secondaryCta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-dark"
-                  >
-                    {upcomingConcert.secondaryCta.label}
-                  </a>
+                  {!concertEnded && (
+                    <a
+                      href={upcomingConcert.secondaryCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline-dark"
+                    >
+                      {upcomingConcert.secondaryCta.label}
+                    </a>
+                  )}
                   {upcomingConcert.programUrl && (
                     <Link href={upcomingConcert.programUrl} className="btn btn-outline-dark">
                       <BookOpen size={15} /> View Program

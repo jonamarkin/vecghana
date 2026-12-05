@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, ArrowRight, Calendar, Clock, MapPin, Ticket, BookOpen } from "lucide-react";
-import { events, upcomingConcert, concertDonation } from "@/data/events";
+import { events, upcomingConcert, concertDonation, hasEnded } from "@/data/events";
 
-export const metadata: Metadata = {
+// Re-render hourly so the concert section switches to "past" without a redeploy.
+export const revalidate = 3600;
+
+const upcomingMetadata: Metadata = {
   title: "Concerts & Tours | Christmas in Africa (Feliz Navidad XIII) & Global Stages",
   description:
     "Join VocalEssence Chorale Ghana for Christmas in Africa (Feliz Navidad XIII) on Friday, 4th December 2026 at Victory Bible Church Int., Awoshie Baah Yard at 5:00 PM. Free Entry.",
@@ -20,7 +23,37 @@ export const metadata: Metadata = {
   },
 };
 
+const pastMetadata: Metadata = {
+  title: "Concerts & Tours | Christmas in Africa (Feliz Navidad XIII) & Global Stages",
+  description:
+    "Relive Christmas in Africa (Feliz Navidad XIII), VocalEssence Chorale Ghana's annual pre-Christmas concert, and explore our Feliz Navidad series and performances across Africa.",
+  alternates: {
+    canonical: "https://vecghana.com/events",
+  },
+  openGraph: {
+    title: "Christmas in Africa (Feliz Navidad XIII) | VocalEssence Chorale Ghana",
+    description:
+      "Christmas in Africa (Feliz Navidad XIII) brought rich African choral music, classic Christmas carols, and joyful celebration to Victory Bible Church Int., Awoshie Baah Yard.",
+    url: "https://vecghana.com/events",
+    images: ["https://vecghana.com/images/feliz-navidad-xiii-landscape.jpg"],
+  },
+};
+
+export function generateMetadata(): Metadata {
+  return hasEnded(upcomingConcert.endsAt) ? pastMetadata : upcomingMetadata;
+}
+
 export default function EventsPage() {
+  const concertEnded = hasEnded(upcomingConcert.endsAt);
+  const concertText =
+    concertEnded && upcomingConcert.past
+      ? upcomingConcert.past
+      : {
+          badge: upcomingConcert.badge,
+          description: upcomingConcert.description,
+          extraDescription: upcomingConcert.extraDescription,
+        };
+
   return (
     <>
       {/* Subpage Header */}
@@ -39,12 +72,12 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Upcoming Flagship Concert */}
+      {/* Upcoming / Recent Flagship Concert */}
       <section id="feliz-navidad-xiii" style={{ padding: "3.5rem 0 1rem" }}>
         <div className="container">
           <div style={{ marginBottom: "1.75rem" }}>
-            <div className="badge-pill">Next Live Production</div>
-            <h2>Upcoming Concert</h2>
+            <div className="badge-pill">{concertEnded ? "Latest Production" : "Next Live Production"}</div>
+            <h2>{concertEnded ? "Recent Concert" : "Upcoming Concert"}</h2>
           </div>
 
           <div className="upcoming-concert-card" style={{ marginBottom: "3.5rem" }}>
@@ -61,14 +94,14 @@ export default function EventsPage() {
               </div>
 
               <div className="upcoming-concert-body">
-                <div className="badge-pill">{upcomingConcert.badge}</div>
+                <div className="badge-pill">{concertText.badge}</div>
                 <h2>{upcomingConcert.title}</h2>
                 {upcomingConcert.subtitle && (
                   <p className="upcoming-concert-lead">{upcomingConcert.subtitle}</p>
                 )}
-                <p className="upcoming-concert-desc">{upcomingConcert.description}</p>
-                {upcomingConcert.extraDescription && (
-                  <p className="upcoming-concert-desc">{upcomingConcert.extraDescription}</p>
+                <p className="upcoming-concert-desc">{concertText.description}</p>
+                {concertText.extraDescription && (
+                  <p className="upcoming-concert-desc">{concertText.extraDescription}</p>
                 )}
 
                 <div className="upcoming-details-list">
@@ -112,14 +145,16 @@ export default function EventsPage() {
 
                 {upcomingConcert.links && (
                   <div className="upcoming-concert-actions">
-                    <a
-                      href={upcomingConcert.links.primaryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary"
-                    >
-                      {upcomingConcert.links.primaryText} <ArrowRight size={15} />
-                    </a>
+                    {!concertEnded && (
+                      <a
+                        href={upcomingConcert.links.primaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                      >
+                        {upcomingConcert.links.primaryText} <ArrowRight size={15} />
+                      </a>
+                    )}
                     {upcomingConcert.links.secondaryText && upcomingConcert.links.secondaryUrl && (
                       <Link
                         href={upcomingConcert.links.secondaryUrl}
@@ -129,7 +164,10 @@ export default function EventsPage() {
                       </Link>
                     )}
                     {upcomingConcert.programUrl && (
-                      <Link href={upcomingConcert.programUrl} className="btn btn-outline-dark">
+                      <Link
+                        href={upcomingConcert.programUrl}
+                        className={concertEnded ? "btn btn-primary" : "btn btn-outline-dark"}
+                      >
                         <BookOpen size={15} /> View Program
                       </Link>
                     )}

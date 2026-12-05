@@ -75,6 +75,10 @@ export interface HomeContent {
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
     programUrl?: string;
+    /** ISO date-time after which the concert is shown as past. */
+    endsAt?: string;
+    /** Wording shown once the concert has ended. */
+    past?: { badge: string; description: string; extraNote: string };
   };
   internationalTour: {
     badge: string;
@@ -208,6 +212,15 @@ export const homeContent: HomeContent = {
       href: "https://www.google.com/maps/search/?api=1&query=Victory+Bible+Church+International+Awoshie+Baah+Yard+Accra",
     },
     programUrl: "/programs/christmas-in-africa-2026",
+    // Ghana is on GMT (UTC+0).
+    endsAt: "2026-12-04T23:59:59+00:00",
+    past: {
+      badge: "Recent Concert • Feliz Navidad XIII",
+      description:
+        "Christmas in Africa (Feliz Navidad XIII), our annual pre-Christmas concert, filled Victory Bible Church Int., Awoshie Baah Yard with rich African choral music, classic Christmas carols, and joyful celebration.",
+      extraNote:
+        "Thank you to everyone who joined us this Farmers' Day to celebrate Christ, Culture, and Music, and to all who supported our Christmas outreach.",
+    },
   },
 
   internationalTour: {
